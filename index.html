@@ -196,7 +196,7 @@ code{font:var(--w-medium) .92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;bo
     <p class="num" aria-hidden="true">01</p>
     <h2>Help it get better</h2>
     <div class="body">
-      <p>Share the quiet groove noise between your songs. It teaches the crackle removal what real turntables sound like. In the Save dialog click <b>Share training data…</b>, then send me the zip. Only the silent bits, no music. If anyone was talking near a microphone, delete those clips first. I use them only to train records.</p>
+      <p>The quiet groove noise between your songs teaches the crackle removal what real turntables sound like. After your first save, records asks once if it may send it. Say yes and it happens by itself after each save. Only the silent bits, no music. You can turn it off any time in the Save dialog.</p>
     </div>
   </section>
 
@@ -230,6 +230,7 @@ code{font:var(--w-medium) .92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;bo
       </ol>
     </details>
   </div>
+  <p class="fine" id="privacy"><b>Privacy.</b> records has no account and sends nothing unless you say yes to “Help train records?”. Then, after each save, it sends the track splits (numbers measured at the gaps, no audio, no names) and up to 20 minutes in total of groove noise (lead-in, run-out and gaps, without music), under a random ID that is not linked to you. If you record with a microphone, those gaps can pick up sound from the room. The files are stored with Cloudflare in the EU, used only to train records, and deleted once they have been used for training. To stop sending, untick it in the Save dialog. Questions: <a href="https://github.com/elundeine/records/issues">github.com/elundeine/records/issues</a>. Discogs lookups send only the release number to Discogs.</p>
   <p class="fine">records uses the Discogs API but is not affiliated with, sponsored or endorsed by Discogs. “Discogs” is a trademark of Zink Media, LLC.</p>
 </div>
 
