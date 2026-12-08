@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* CONCEPT: one ink, one typeface, one grid.
+   Everything is printed in a single red on paper, like a one-colour screen
+   print. The headline is broken across a strict 6-column grid, words split
+   where the column ends (rec- / ords), regular weight, no bold display face.
+   Photos (the screenshot, the QR) stay black and white. No other decoration.
+   Fonts: Instrument Sans (OFL, variable wdth 75–100, wght 400–700), bundle
+   the woff2 for offline use in the app. */
+:root{
+  color-scheme:light dark;
+
+  /* colour: one ink on paper. Images are the only greys. */
+  --paper:light-dark(#f3f0e8,#121110);
+  --ink:light-dark(#c41f18,#ff5b4a);       /* 5.3:1 / 5.6:1 on paper */
+  --on-ink:var(--paper);                     /* text on solid ink */
+  --tint:light-dark(#c41f1814,#ff5b4a1a);    /* hover / selected rows */
+
+  /* type */
+  --font:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --w-regular:400; --w-medium:520; --w-strong:640;
+  --wdth-tight:80%;                           /* dense labels in the app */
+  --t-xs:12px; --t-s:14px; --t-m:17px; --t-l:22px; --t-xl:clamp(28px,4vw,44px);
+  --t-poster:clamp(46px,10.6vw,148px);
+  --lh-poster:.9; --lh-text:1.45;
+  --track-poster:-.035em;
+
+  /* space: 4px base */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px; --s9:112px;
+
+  /* grid */
+  --cols:6; --gutter:var(--s4); --margin:clamp(16px,3.2vw,40px); --max:1320px;
+
+  /* rules, controls, focus */
+  --rule:2px solid var(--ink);
+  --hair:1px solid var(--ink);
+  --radius:0;
+  --control-h:48px; --control-h-dense:28px;
+  --focus:3px solid var(--ink); --focus-offset:3px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--w-regular) var(--t-m)/var(--lh-text) var(--font);
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--ink);color:var(--on-ink)}
+a{color:inherit}
+:focus-visible{outline:var(--focus);outline-offset:var(--focus-offset)}
+p,h1,h2,ol,figure{margin:0}
+img{display:block;max-width:100%;height:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--margin) var(--s8)}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter)}
+
+/* header: a single ruled line of small type, like a poster's credit line */
+.bar{border-bottom:var(--rule);padding:var(--s3) 0;font-size:var(--t-s);align-items:center}
+.bar .brand{grid-column:1 / 3;display:flex;align-items:center;gap:var(--s2);font-weight:var(--w-strong)}
+.bar .brand img{width:30px;height:30px}
+.bar .meta{grid-column:4 / 6}
+.bar .meta-2{grid-column:5 / 7;text-align:right}
+
+/* hero: the headline broken across the grid */
+.hero{padding-top:var(--s6);row-gap:var(--s5)}
+.poster{display:contents}
+.poster span{display:block;font-size:var(--t-poster);line-height:var(--lh-poster);letter-spacing:var(--track-poster);
+  font-weight:var(--w-regular);white-space:nowrap}
+.f1{grid-column:1 / 4;grid-row:1}
+.f2{grid-column:4 / 7;grid-row:1}
+.f3{grid-column:4 / 7;grid-row:2}
+.f4{grid-column:1 / 4;grid-row:3}
+.f5{grid-column:4 / 7;grid-row:3}
+.f6{grid-column:1 / 4;grid-row:4}
+.f7{grid-column:1 / 4;grid-row:5}
+.lede{grid-column:1 / 3;grid-row:2;align-self:end;font-size:var(--t-l);line-height:1.3;max-width:24ch}
+.acts-box{grid-column:4 / 7;grid-row:4 / 6;align-self:start}
+
+.acts{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-h);padding:0 var(--s5);
+  border:var(--rule);border-radius:var(--radius);background:var(--ink);color:var(--on-ink);
+  font:var(--w-medium) var(--t-m)/1 var(--font);text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--paper);color:var(--ink)}
+.btn.coffee{background:var(--paper);color:var(--ink)}
+.btn.coffee:hover{background:var(--ink);color:var(--on-ink)}
+.btn.mine{order:-1}
+.btn.mine::after{content:"  ↓";white-space:pre}
+.note{margin-top:var(--s3);font-size:var(--t-s)}
+
+/* the screenshot: black and white, the only image, full bleed of the grid */
+.shot{margin-top:var(--s8);border-top:var(--rule);padding-top:var(--s3)}
+.shot figcaption{display:flex;justify-content:space-between;gap:var(--s4);font-size:var(--t-s);margin-bottom:var(--s3)}
+.shot img{width:100%;filter:grayscale(1) contrast(1.05)}
+
+/* text sections: number in col 1, heading col 2–3, body col 4–6 */
+.sec{border-top:var(--rule);padding-top:var(--s3);margin-top:var(--s8);row-gap:var(--s4)}
+.sec .num{grid-column:1 / 2;font-size:var(--t-s)}
+.sec h2{grid-column:2 / 4;font-size:var(--t-xl);font-weight:var(--w-regular);line-height:1;letter-spacing:-.02em}
+.sec .body{grid-column:4 / 7;max-width:62ch}
+.sec .body p + p,.sec .body p + .btn{margin-top:var(--s4)}
+.like .qr{margin-top:var(--s5);width:180px;background:#fff;padding:var(--s2)}
+.like .qr img{width:100%;image-rendering:pixelated}
+
+/* install: two columns of plain details */
+.install{border-top:var(--rule);margin-top:var(--s8);padding-top:var(--s3);row-gap:var(--s4)}
+.install .num{grid-column:1 / 2;font-size:var(--t-s)}
+.install details{grid-column:span 3;border-top:var(--hair)}
+.install details:first-of-type{grid-column:2 / 4}
+.install details:last-of-type{grid-column:4 / 7}
+summary{cursor:pointer;list-style:none;min-height:var(--control-h);display:flex;align-items:center;justify-content:space-between;
+  font-size:var(--t-l);gap:var(--s3)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:var(--t-l)}
+details[open] summary::after{content:"–"}
+summary:hover{background:var(--tint)}
+details ol{padding-left:1.3em;margin:0 0 var(--s3)}
+details li + li{margin-top:var(--s2)}
+details .note{margin:0 0 var(--s3)}
+code{font:var(--w-medium) .92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;border-bottom:var(--hair)}
+.fine{margin-top:var(--s8);border-top:var(--hair);padding-top:var(--s3);font-size:var(--t-xs);max-width:70ch}
+
+/* tablet: keep six columns, shrink the poster */
+@media (max-width:860px){
+  .lede{grid-column:1 / 4}
+  .acts-box{grid-column:1 / 7;grid-row:6;margin-top:var(--s4)}
+  .sec h2{grid-column:2 / 7}
+  .sec .body{grid-column:2 / 7}
+  .install details:first-of-type,.install details:last-of-type{grid-column:2 / 7}
+}
+/* phone: two columns, fragments alternate left / right */
+@media (max-width:600px){
+  :root{--cols:2;--t-poster:clamp(44px,17vw,96px);--gutter:var(--s3)}
+  .bar .brand{grid-column:1 / 2}
+  .bar .meta{display:none}
+  .bar .meta-2{grid-column:2 / 3}
+  .hero{row-gap:var(--s2)}
+  .poster span{grid-column:1 / 3;grid-row:auto}
+  .f2,.f3,.f5{text-align:right}
+  .lede{grid-column:1 / 3;grid-row:auto;margin:var(--s4) 0}
+  .acts-box{grid-column:1 / 3;grid-row:auto;margin-top:0}
+  .acts .btn{flex:1 1 100%}
+  .sec .num,.install .num{grid-column:1 / 3}
+  .sec h2,.sec .body,.install details:first-of-type,.install details:last-of-type{grid-column:1 / 3}
+  .shot figcaption span:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,summary{transition:background-color .12s,color .12s}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar grid">
+    <span class="brand"><img src="icon.png" alt="records app icon: a red waveform on paper">records</span>
+    <span class="meta">Mac · Windows</span>
+    <span class="meta-2">Free</span>
+  </header>
+
+  <section class="hero grid">
+    <h1 class="vh">Your records, split, cleaned &amp; tagged.</h1>
+    <p class="poster" aria-hidden="true">
+      <span class="f1">Your</span>
+      <span class="f2">rec-</span>
+      <span class="f3">ords,</span>
+      <span class="f4">split,</span>
+      <span class="f5">cleaned</span>
+      <span class="f6">&amp; tag-</span>
+      <span class="f7">ged.</span>
+    </p>
+    <p class="lede">Record a side. records finds the tracks, names them from Discogs, removes crackle and saves tagged MP3 or WAV.</p>
+    <div class="acts-box">
+      <div class="acts">
+        <a class="btn" id="b-mac" href="https://github.com/elundeine/records/releases/latest/download/records-mac.zip" data-file="records-mac.zip" target="_blank" rel="noopener">Download for Mac</a>
+        <a class="btn" id="b-win" href="https://github.com/elundeine/records/releases/latest/download/records-windows.zip" data-file="records-windows.zip" target="_blank" rel="noopener">Download for Windows</a>
+        <a class="btn coffee" href="https://www.buymeacoffee.com/lukasdavidj">☕ Buy me a coffee</a>
+      </div>
+      <p class="note" aria-live="polite">Free, no account. macOS 11+ or Windows 10/11.</p>
+    </div>
+  </section>
+
+  <figure class="shot">
+    <figcaption aria-hidden="true"><span>One side in</span><span>A1 · A2 · A3</span><span>three tracks out</span></figcaption>
+    <img src="shot.png" alt="The records window: a recorded side split into three tracks A1, A2 and A3">
+  </figure>
+
+  <section class="sec grid">
+    <p class="num" aria-hidden="true">01</p>
+    <h2>Help it get better</h2>
+    <div class="body">
+      <p>Share the quiet groove noise between your songs. It teaches the crackle removal what real turntables sound like. In the Save dialog click <b>Share training data…</b>, then send me the zip. Only the silent bits, no music. If anyone was talking near a microphone, delete those clips first. I use them only to train records.</p>
+    </div>
+  </section>
+
+  <section class="sec like grid">
+    <p class="num" aria-hidden="true">02</p>
+    <h2>Like it?</h2>
+    <div class="body">
+      <p>records is free. A coffee keeps it going.</p>
+      <a class="btn" href="https://www.buymeacoffee.com/lukasdavidj">Buy me a coffee</a>
+      <div class="qr"><img src="coffee-qr.png" alt="QR code for buymeacoffee.com/lukasdavidj"></div>
+    </div>
+  </section>
+
+  <div class="install grid">
+    <p class="num" aria-hidden="true">03</p>
+    <details>
+      <summary>Install on Mac</summary>
+      <ol>
+        <li>Unzip, open the .dmg, drag the app into Applications.</li>
+        <li>Open it. macOS blocks it the first time: click Done, then System Settings › Privacy &amp; Security › Open Anyway.</li>
+        <li>Allow microphone access, pick your input, click Run tour.</li>
+      </ol>
+      <p class="note">Says it's damaged? Run <code>xattr -cr /Applications/records.app</code> in Terminal.</p>
+    </details>
+    <details>
+      <summary>Install on Windows</summary>
+      <ol>
+        <li>Unzip and run the setup file. At "Windows protected your PC": More info › Run anyway.</li>
+        <li>Settings › Privacy &amp; security › Microphone: allow desktop apps.</li>
+        <li>Open records, pick your input, click Run tour.</li>
+      </ol>
+    </details>
+  </div>
+  <p class="fine">records uses the Discogs API but is not affiliated with, sponsored or endorsed by Discogs. “Discogs” is a trademark of Zink Media, LLC.</p>
+</div>
+
+<script>
+{
+  const ua = navigator.userAgent;
+  const mine = /Windows/.test(ua) ? 'b-win' : /Mac/.test(ua) ? 'b-mac' : '';
+  if (mine) document.getElementById(mine).classList.add('mine');
+  const note = document.querySelector('.hero .note');
+
+  for (const a of document.querySelectorAll('a[data-file]')) a.addEventListener('click', () => { note.textContent = 'Downloading from GitHub. Install steps are below.'; });
+}
+</script>
+</body>
+</html>
