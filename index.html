@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>records</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Font served from this site, not Google, so visitors' addresses go nowhere else. Licence: fonts/OFL.txt */
+@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans.woff2) format("woff2");
+  font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 /* CONCEPT: one ink, one typeface, one grid.
    Everything is printed in a single red on paper, like a one-colour screen
    print. The headline is broken across a strict 6-column grid, words split
@@ -231,7 +232,9 @@ code{font:var(--w-medium) .92em/1 ui-monospace,SFMono-Regular,Menlo,monospace;bo
     </details>
   </div>
   <p class="fine" id="privacy"><b>Privacy.</b> records has no account and sends nothing unless you say yes to “Help train records?”. Then, after each save, it sends the track splits (numbers measured at the gaps, no audio, no names) and up to 20 minutes in total of groove noise (lead-in, run-out and gaps, without music), under a random ID that is not linked to you. If you record with a microphone, those gaps can pick up sound from the room. The files are stored with Cloudflare in the EU, used only to train records, and deleted once they have been used for training. To stop sending, untick it in the Save dialog. Questions: <a href="https://github.com/elundeine/records/issues">github.com/elundeine/records/issues</a>. Discogs lookups send only the release number to Discogs.</p>
+  <p class="fine" id="privacy-more">Responsible for this data: Lukas Ebeling (address in the Impressum below). Legal basis: your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time by unticking the box; data already sent stays until the next training run and is then deleted, or sooner if you ask. Cloudflare stores the files for us as a processor, in the EU. This site is hosted on GitHub Pages: GitHub sees your IP address when you visit, as any web host does (see GitHub’s privacy statement). The site loads no fonts, trackers or cookies from anyone else. You have the right to access, correct and delete your data and to complain to a data protection authority, for example the Bavarian BayLDA.</p>
   <p class="fine">records uses the Discogs API but is not affiliated with, sponsored or endorsed by Discogs. “Discogs” is a trademark of Zink Media, LLC.</p>
+  <p class="fine" id="impressum"><b>Impressum.</b> Lukas Ebeling, Kapuzinerstraße 50, 80469 München, Germany. Email: <a href="mailto:lukasdavidebeling@gmail.com">lukasdavidebeling@gmail.com</a>. Responsible for content under § 18(2) MStV: Lukas Ebeling, same address. records is free software, given as is, without warranty.</p>
 </div>
 
 <script>
